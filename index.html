@@ -19,6 +19,12 @@
       background: #121417;
     }
 
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .calculator {
       width: 320px;
       background: #1e2229;
@@ -86,41 +92,59 @@
     .zero {
       grid-column: span 2;
     }
+
+    .footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
-  <main class="calculator" aria-label="Calculator">
-    <div class="display" id="display" role="status" aria-live="polite">0</div>
-    <div class="keys">
-      <button type="button" class="btn fn" data-action="clear">AC</button>
-      <button type="button" class="btn fn" data-action="delete">DEL</button>
-      <button type="button" class="btn fn" data-value="%">%</button>
-      <button type="button" class="btn op" data-value="/">÷</button>
+  <div class="wrapper">
+    <main class="calculator" aria-label="Calculator">
+      <div class="display" id="display" role="status" aria-live="polite">0</div>
+      <div class="keys">
+        <button type="button" class="btn fn" data-action="clear">AC</button>
+        <button type="button" class="btn fn" data-action="delete">DEL</button>
+        <button type="button" class="btn fn" data-value="%">%</button>
+        <button type="button" class="btn op" data-value="/">÷</button>
 
-      <button type="button" class="btn num" data-value="7">7</button>
-      <button type="button" class="btn num" data-value="8">8</button>
-      <button type="button" class="btn num" data-value="9">9</button>
-      <button type="button" class="btn op" data-value="*">×</button>
+        <button type="button" class="btn num" data-value="7">7</button>
+        <button type="button" class="btn num" data-value="8">8</button>
+        <button type="button" class="btn num" data-value="9">9</button>
+        <button type="button" class="btn op" data-value="*">×</button>
 
-      <button type="button" class="btn num" data-value="4">4</button>
-      <button type="button" class="btn num" data-value="5">5</button>
-      <button type="button" class="btn num" data-value="6">6</button>
-      <button type="button" class="btn op" data-value="-">−</button>
+        <button type="button" class="btn num" data-value="4">4</button>
+        <button type="button" class="btn num" data-value="5">5</button>
+        <button type="button" class="btn num" data-value="6">6</button>
+        <button type="button" class="btn op" data-value="-">−</button>
 
-      <button type="button" class="btn num" data-value="1">1</button>
-      <button type="button" class="btn num" data-value="2">2</button>
-      <button type="button" class="btn num" data-value="3">3</button>
-      <button type="button" class="btn op" data-value="+">+</button>
+        <button type="button" class="btn num" data-value="1">1</button>
+        <button type="button" class="btn num" data-value="2">2</button>
+        <button type="button" class="btn num" data-value="3">3</button>
+        <button type="button" class="btn op" data-value="+">+</button>
 
-      <button type="button" class="btn num zero" data-value="0">0</button>
-      <button type="button" class="btn num" data-value=".">.</button>
-      <button type="button" class="btn equals" data-action="calculate">=</button>
-    </div>
-  </main>
+        <button type="button" class="btn num zero" data-value="0">0</button>
+        <button type="button" class="btn num" data-value=".">.</button>
+        <button type="button" class="btn equals" data-action="calculate">=</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      &copy; <span id="year">2026</span> The Black Glitcher. All rights reserved.
+    </footer>
+  </div>
 
   <script>
     const display = document.getElementById("display");
     const keys = document.querySelector(".keys");
+    const yearEl = document.getElementById("year");
+
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
 
     let currentInput = "0";
     let justCalculated = false;
